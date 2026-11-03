@@ -8,7 +8,7 @@
 !                                                                              !
 !------------------------------------------------------------------------------!
 !         WRF-GC - two-way, nested coupled meteorology-chemistry model         !
-!                             v3.0.3 (June 2026)                               !
+!                              v3.0.4 (Nov 2026)                               !
 !------------------------------------------------------------------------------!
 !  Formerly known as WRF-GCHP, WRF-GIGC. GCHP-powered chemistry add-on for WRF !
 !  WRF & GCHP are (c) their original authors.                                  !
@@ -346,8 +346,8 @@ subroutine chem_init(id, chem, emis_ant, scalar, dt, bioemdt, photdt, &
       call wrf_message("           \  /\  /  | | \ \| |         | |__| | |____           ")
       call wrf_message("            \/  \/   |_|  \_\_|          \_____|\_____|          ")
       call wrf_message("*****************************************************************")
-      call wrf_message("           WRF-GC MODEL, BUILD 2606.24 - WRF BINDINGS            ")
-      call wrf_message("                 WRF-GC v3.0.3 (June 2026)                       ")
+      call wrf_message("           WRF-GC MODEL, BUILD 2611.01 - WRF BINDINGS            ")
+      call wrf_message("                  WRF-GC v3.0.4 (Nov 2026)                       ")
       call wrf_message(" Please report errors, suggestions & feedback to:                ")
       call wrf_message("   https://github.com/WRF-GC/wrf-gc-release                      ")
       call wrf_message("*****************************************************************")

@@ -887,7 +887,10 @@ contains
             ! SPHU2             ... at ts end [g/kg]
             ! Compute specific humidities based on moisture data
             ! from module_cam_mam_gas_wetdep_driver:168
-            State_Met%SPHU(II, JJ, k) = max(moist(i, k, j, p_qv) * (1._fp / (1._fp + moist(i, k, j, p_qv))), 1.0e-30_fp)
+            ! WRF qv is [kg H2O/kg dry air]; GEOS-Chem SPHU is [g H2O/kg moist air],
+            ! so the dry-air mixing ratio is scaled by 1e3 after conversion.
+            State_Met%SPHU(II, JJ, k) = max(1.0e3_fp * moist(i, k, j, p_qv) * &
+                (1._fp / (1._fp + moist(i, k, j, p_qv))), 1.0e-30_fp)
             State_Met%SPHU1(II, JJ, k) = State_Met%SPHU(II, JJ, k)
             if(config_flags%cu_physics .eq. 7) then
                 State_Met%SPHU2(II, JJ, k) = State_Met%SPHU(II, JJ, k) + grid%zmdq(i, k, j)*1.0e3_fp*grid%dt
